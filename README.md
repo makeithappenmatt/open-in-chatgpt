@@ -4,12 +4,12 @@ A macOS Finder Quick Action that opens a folder as the workspace for a new Codex
 
 ## Install
 
-1. Install the [ChatGPT desktop app](https://chatgpt.com/download/) in `/Applications` and sign in.
-2. Download **Open-in-ChatGPT.zip** from the [latest release](https://github.com/makeithappenmatt/open-in-chatgpt/releases/latest) and unzip it.
-3. In Finder, press **⌘⇧G**, enter `~/Library/Services`, and press Return. If the folder is missing, create a folder named `Services` inside `~/Library`.
-4. Move **Open in ChatGPT.workflow** into **Services**.
+Requires the [ChatGPT desktop app](https://chatgpt.com/download/) in `/Applications`.
 
-If Finder hasn't picked up the action yet, run `/System/Library/CoreServices/pbs -update` in Terminal.
+1. [Download Open-in-ChatGPT.zip](https://github.com/makeithappenmatt/open-in-chatgpt/releases/latest/download/Open-in-ChatGPT.zip) and unzip it.
+2. Double-click **Open in ChatGPT.workflow**, then click **Install** in the macOS prompt.
+
+If the workflow opens in the Automator editor, right-click the workflow in Finder and choose **Open With → Automator Installer**. You can also move the workflow into `~/Library/Services` directly. Create the `Services` folder if needed.
 
 ## Use
 
@@ -20,3 +20,11 @@ The workflow passes the selected folder path to the [ChatGPT desktop deep link](
 ## Remove
 
 Move **Open in ChatGPT.workflow** from `~/Library/Services` to the Bin.
+
+## Build from source
+
+The tracked `Open in ChatGPT.workflow` bundle is the source. To build the same ZIP as the release, run this from a clone with the release tag available:
+
+```sh
+git archive --format=zip --output=Open-in-ChatGPT.zip v1.0.1 'Open in ChatGPT.workflow'
+```
